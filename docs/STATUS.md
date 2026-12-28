@@ -238,6 +238,8 @@ Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
   paso f.
 - Aspire 13.6.4 (2026-10-29): sin paquetes vulnerables (MessagePack 2.5.307); `ASPIRE010` silenciado en el AppHost.
   Probado en local (arranque, salud, unirse a `DEMO01`, panel) y en la nube (despliegue, salud, unirse).
+- Parches de seguridad (2026-12-28): Aspire 13.6.5, paquetes ASP.NET del panel 10.0.16 y YamlDotNet 18.1.2 fijado en el
+  AppHost (lo trae Aspire). El CI fallaba por vulnerabilidades publicadas en noviembre y diciembre. Sin desplegar.
 
 ## Problemas conocidos
 
