@@ -110,14 +110,14 @@ Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
   verifica la firma con `apksigner`. Versión 0.9.0 (`ApplicationVersion` 900); `artifacts/` fuera del repo.
   Primer APK: 31 MB, firma verificada. Faltan: instalarlo en el móvil del autor (antes hay que desinstalar la
   versión de desarrollo, firmada con otra clave), unirse y capturar contra la nube, y publicar la release.
-- [ ] Arreglo fuera del plan — RLS en Supabase (D29), 2026-11-04. Supabase avisó de que sus tablas eran públicas
+- [x] Arreglo fuera del plan — RLS en Supabase (D29), 2026-11-04. Supabase avisó de que sus tablas eran públicas
   por su Data API (`rls_disabled_in_public`). La migración `EnableRowLevelSecurity` activa RLS sin políticas en
   las tablas de la app y en `__EFMigrationsHistory`: `anon` y `authenticated` no ven nada, la Api (dueña de las
   tablas) sigue igual.
   Validado: en local, 0 avisos y 105 tests en verde (2 nuevos en `RowLevelSecurityTests`: toda tabla de `public`
   con RLS; un rol como `anon` no ve jugadores). Desplegado `main` (aed4348) el 2026-11-04, en verde, con la
   migración en el historial de Supabase; el 2026-12-28 la Api contesta (salud 200, sin sesión 401, código
-  inexistente 404). Falta: que el autor compruebe que el aviso ha desaparecido en Supabase.
+  inexistente 404) y el autor ha visto que el aviso ha desaparecido en Supabase.
 
 ## Fase 12 — cerrada salvo la factura
 
@@ -239,7 +239,9 @@ Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
 - Aspire 13.6.4 (2026-10-29): sin paquetes vulnerables (MessagePack 2.5.307); `ASPIRE010` silenciado en el AppHost.
   Probado en local (arranque, salud, unirse a `DEMO01`, panel) y en la nube (despliegue, salud, unirse).
 - Parches de seguridad (2026-12-28): Aspire 13.6.5, paquetes ASP.NET del panel 10.0.16 y YamlDotNet 18.1.2 fijado en el
-  AppHost (lo trae Aspire). El CI fallaba por vulnerabilidades publicadas en noviembre y diciembre. Sin desplegar.
+  AppHost (lo trae Aspire). El CI fallaba por vulnerabilidades publicadas en noviembre y diciembre. Desplegado `main`
+  (2a15c0f, tras la PR #28) el mismo día, en verde: salud 200, sin sesión 401 y el autor ha entrado en el panel de la
+  nube. Sin probar: arranque local del AppHost con Aspire 13.6.5.
 
 ## Problemas conocidos
 
