@@ -310,7 +310,7 @@ handlers ni mediador. Paquetes comprobados en nuget.org el 2026-10-29 (todos MIT
   con `RemoveAllResilienceHandlers` (API experimental, `EXTEXP0001` desactivado solo en esa línea): los reintentos
   se saltarían el límite. Si Nominatim falla, la Api contesta un error con mensaje y el panel lo enseña.
 - Panel en WebAssembly (paso 4b): proyecto standalone (`Microsoft.NET.Sdk.BlazorWebAssembly`) con
-  `Components.WebAssembly`, `.DevServer` y `Components.Authorization` 10.0.14 (Microsoft, MIT).
+  `Components.WebAssembly`, `.DevServer` y `Components.Authorization` 10.0.16 (Microsoft, MIT).
   - Sesión: se guarda en `localStorage` la respuesta entera del login (no solo el JWT), así no hay que leer el
     token en el navegador para saber rol y organización. Elegido por el autor frente a `sessionStorage`: la sesión
     sobrevive a cerrar la pestaña durante sus 12 h, como la cookie persistente de antes. Un 401 de la Api la cierra.

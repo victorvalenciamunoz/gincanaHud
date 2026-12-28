@@ -1,7 +1,7 @@
 # Estado
 
 **Fase:** 14 — Pulido final (la 12 solo espera la factura de octubre)
-**Actualizado:** 2026-11-04
+**Actualizado:** 2026-12-28
 
 Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
 
@@ -115,8 +115,9 @@ Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
   las tablas de la app y en `__EFMigrationsHistory`: `anon` y `authenticated` no ven nada, la Api (dueña de las
   tablas) sigue igual.
   Validado: en local, 0 avisos y 105 tests en verde (2 nuevos en `RowLevelSecurityTests`: toda tabla de `public`
-  con RLS; un rol como `anon` no ve jugadores). Falta: desplegar (workflow `Despliegue`) y comprobar que el aviso
-  desaparece en Supabase y que la Api sigue contestando.
+  con RLS; un rol como `anon` no ve jugadores). Desplegado `main` (aed4348) el 2026-11-04, en verde, con la
+  migración en el historial de Supabase; el 2026-12-28 la Api contesta (salud 200, sin sesión 401, código
+  inexistente 404). Falta: que el autor compruebe que el aviso ha desaparecido en Supabase.
 
 ## Fase 12 — cerrada salvo la factura
 
@@ -228,12 +229,17 @@ Lo cerrado hasta la fase 11 y la fase 13 están en `docs/historia.md`.
     capturó un POI y sale en el ranking de la nube con 100 puntos.
   - [ ] Juez, parte de la factura: la de octubre de 2026 en Azure tiene que ser 0 €. El 2026-10-29 Azure aún no
     mostraba consumo (llega con uno o dos días de retraso). Mirar a principios de noviembre.
-- El keepalive diario pasa en verde (último: 2026-10-29) con los tres secretos configurados.
+- El keepalive diario pasa en verde (último: 2026-12-28) con los tres secretos configurados. GitHub apaga los
+  workflows programados de un repo público tras 60 días sin actividad, y avisa por correo: el aviso de diciembre
+  de 2026 era ese, no de Supabase. Se evita con cualquier cambio en `main`; si se llega a apagar, se reactiva con
+  `gh workflow enable supabase-keepalive.yml`.
 - En Supabase quedan usuarios de prueba creados con curl («Prueba nube», «Prueba nube 2», «Prueba chunked»,
   «Prueba Aspire 13.6»), y los del paso c de la fase 14 («Prueba repetido», «Prueba movil»). Se borran en el
   paso f.
 - Aspire 13.6.4 (2026-10-29): sin paquetes vulnerables (MessagePack 2.5.307); `ASPIRE010` silenciado en el AppHost.
   Probado en local (arranque, salud, unirse a `DEMO01`, panel) y en la nube (despliegue, salud, unirse).
+- Parches de seguridad (2026-12-28): Aspire 13.6.5, paquetes ASP.NET del panel 10.0.16 y YamlDotNet 18.1.2 fijado en el
+  AppHost (lo trae Aspire). El CI fallaba por vulnerabilidades publicadas en noviembre y diciembre. Sin desplegar.
 
 ## Problemas conocidos
 
